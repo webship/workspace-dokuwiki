@@ -1,0 +1,109 @@
+{
+  "name": "@webship.co/workspace-dokuwiki",
+  "version": "1.0.0",
+  "description": "DokuWiki for Webship Workspace: the builder (`cmd-dokuwiki-project.sh`, a wiki of the open-source DokuWiki on the Workspace's php stack with no database, from the release archive it pins, set up as its installer would and working offline), its tool (`cmd-tools-dokuwiki-cli.sh`), the default accounts, sample content (pages with several revisions, a media file, a private namespace), the step pack in the testing setup, and its AI agents, skills, commands and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-dokuwiki.git"
+  },
+  "workspacePlugin": {
+    "name": "dokuwiki",
+    "label": "DokuWiki",
+    "summary": "A builder for DokuWiki wikis on the php stack, no database, with sample pages, revisions and the step pack",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "typeActions": {
+      "dokuwiki": [
+        "sites",
+        "code"
+      ]
+    },
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-dokuwiki-project.sh",
+        "commands/cmd-tools-dokuwiki-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-dokuwiki.sh"
+      ],
+      "args": [
+        "scripts/args/arg-dokuwiki.sh",
+        "scripts/args/arg-dokuwiki-cli.sh"
+      ],
+      "machine": [
+        "scripts/dokuwiki-site.php",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/dokuwiki-site-builder.md",
+        "ai/agents/dokuwiki-tester.md"
+      ],
+      "skills": [
+        "ai/skills/dokuwiki-scenarios"
+      ],
+      "commands": [
+        "ai/commands/dokuwiki-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/dokuwiki-build-and-test.md"
+      ]
+    },
+    "features": [
+      "features/dokuwiki.feature",
+      "features/dokuwiki-runtimes.feature"
+    ],
+    "featuresSite": "cmd-dokuwiki-project.sh ci-dokuwiki --install --add-users --sample-content --runtime docker"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
