@@ -194,6 +194,13 @@ test('the testing setup adds the pack, the users registry and the wiki to cucumb
     assert.match(once, new RegExp(`${handle}: \\{ username: process\\.env\\.WIKI_${handle.toUpperCase()}_USER \\|\\| '${handle}', password: process\\.env\\.WIKI_${handle.toUpperCase()}_PASSWORD \\|\\| '[^']+' \\},`));
   }
   assert.match(once, /process\.env\.LAUNCH_URL \|\| 'https:\/\/teamwiki\.ddev\.site'/, 'the address of the wiki');
+  // A cucumber.js with no javascript block of its own gets one with the ignored line alone.
+  const e = folder();
+  fs.writeFileSync(path.join(e, 'package.json'), JSON.stringify({ name: 'site' }));
+  fs.writeFileSync(path.join(e, 'cucumber.js'), "module.exports = {\n  default: {\n    require: [\n      'node_modules/webship-js/tests/step-definitions/**/*.js',\n    ],\n    worldParameters: {\n    },\n  },\n};\n");
+  fs.mkdirSync(path.join(e, 'dokuwiki'));
+  assert.strictEqual(bash(`${stubs}WORKSPACE_SCRIPTS=/nowhere testing_configure_dokuwiki "${e}"`, e).status, 0);
+  assert.match(fs.readFileSync(path.join(e, 'cucumber.js'), 'utf8'), /^\s+javascript: \{ ignore: 'dont-panic-if-you-see-this-in-your-logs' \},$/m);
   const second = bash(`${stubs}WORKSPACE_SCRIPTS=/nowhere testing_configure_dokuwiki "${d}"`, d);
   assert.strictEqual(second.status, 0, second.out);
   assert.strictEqual(fs.readFileSync(path.join(d, 'cucumber.js'), 'utf8'), once, 'a second run changes nothing');

@@ -508,12 +508,17 @@ if not re.search(r"^[ \t]*tags:", src, re.M):
         print('  cucumber.js: the tags that keep the assertions that must fail out of a normal run')
 
 # The administration's own security check loads a file of the data folder expecting a 403, and the browser logs that
-# refusal: it is the wiki working as it should, so the console check of webship-js leaves that line alone.
+# refusal: it is the wiki working as it should, so the console check of webship-js leaves that line alone. A
+# javascript block of the project's own gets the key; without one, a block with that key alone (webship-js keeps its
+# defaults for the others).
+ignore_js = False
 if 'dont-panic-if-you-see-this' not in src:
     js = re.search(r"^([ \t]*)javascript:[ \t]*\{", src, re.M)
     if js and 'ignore:' not in src[js.end():src.find('}', js.end())]:
         src = src[:js.end()] + " ignore: 'dont-panic-if-you-see-this-in-your-logs'," + src[js.end():]
         print("  cucumber.js: the console line of the administration's own security check is ignored")
+    elif not js:
+        ignore_js = True
 
 world = re.search(r"^([ \t]*)worldParameters:[ \t]*\{[ \t]*$", src, re.M)
 if not world:
@@ -530,6 +535,12 @@ if not re.search(r"^[ \t]*fixtures:", src, re.M):
         pad + "// The folder of the files a scenario uploads: the pack's own (upload-test.png, not-allowed.exe).",
         pad + "fixtures: process.env.WIKI_FIXTURES || 'node_modules/%s/tests/fixtures'," % pack,
     ]
+if ignore_js:
+    additions += [
+        pad + "// The administration's own security check loads a file of the data folder expecting a 403: the browser logs it.",
+        pad + "javascript: { ignore: 'dont-panic-if-you-see-this-in-your-logs' },",
+    ]
+    print("  cucumber.js: the console line of the administration's own security check is ignored")
 if not re.search(r"^[ \t]*users:[ \t]*\{", src, re.M):
     rows = [r.split('|') for r in registry.splitlines() if r.strip()]
     additions += [
