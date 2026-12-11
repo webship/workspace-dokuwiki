@@ -1,0 +1,13 @@
+{
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users --sample-content` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site (the web container capped at 1 GB), or with `--runtime docker` or `podman` at the address the runtime gives it.": ".ddev.site (حاوية الويب محدودة بـ 1 GB)، أو مع `--runtime docker` أو `podman` على العنوان الذي تعطيه بيئة التشغيل.",
+  "\"` runs a script of the wiki's bin/ folder in the web container.": "\"` يشغّل سكربتًا من مجلد bin/ في الويكي داخل حاوية الويب.",
+  "` sets up webship-js with the DokuWiki step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات DokuWiki؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`--sample-content` adds the sample content later, `--index` builds the search index, `--tidy` removes what a stopped test run left (edit locks, drafts, the sandbox namespace), `--add-users` gives the default accounts back their passwords and groups, `--cancel-users` deletes them (the wiki cannot suspend an account), `--run \"": "`--sample-content` يضيف المحتوى التجريبي لاحقًا، و`--index` يبني فهرس البحث، و`--tidy` يزيل ما تركه تشغيل اختبار متوقف (أقفال التحرير والمسودات ونطاق sandbox)، و`--add-users` يعيد إلى الحسابات الافتراضية كلمات مرورها ومجموعاتها، و`--cancel-users` يحذفها (لا يستطيع الويكي تعليق حساب)، و`--run \"",
+  "`bash cmd-dokuwiki-project.sh": "`bash cmd-dokuwiki-project.sh",
+  "`bash cmd-tools-dokuwiki-cli.sh": "`bash cmd-tools-dokuwiki-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "on DDEV at https://": "على DDEV على https://",
+  "DokuWiki": "DokuWiki",
+  "A builder for DokuWiki wikis on the php stack, no database, with sample pages, revisions and the step pack": "منشئ لمواقع ويكي DokuWiki على حزمة php، بلا قاعدة بيانات، مع صفحات تجريبية ومراجعات وحزمة الخطوات"
+}
