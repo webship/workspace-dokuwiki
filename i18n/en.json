@@ -1,0 +1,11 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  ".ddev.site (the web container capped at 1 GB), or with `--runtime docker` or `podman` at the address the runtime gives it.",
+  "\"` runs a script of the wiki's bin/ folder in the web container.",
+  "` sets up webship-js with the DokuWiki step pack; `--run` runs the suite.",
+  "`--sample-content` adds the sample content later, `--index` builds the search index, `--tidy` removes what a stopped test run left (edit locks, drafts, the sandbox namespace), `--add-users` gives the default accounts back their passwords and groups, `--cancel-users` deletes them (the wiki cannot suspend an account), `--run \"",
+  "`bash cmd-dokuwiki-project.sh",
+  "`bash cmd-tools-dokuwiki-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "on DDEV at https://"
+]
