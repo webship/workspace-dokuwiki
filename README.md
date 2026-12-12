@@ -122,6 +122,10 @@ administration's own security check to ignore, and `tests/features/site.feature`
 | Command | `/dokuwiki-test <wiki>` | Set the testing stack up, run the suite, report |
 | Prompt | `dokuwiki-build-and-test` | Build a wiki and prove it with its first feature |
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 ISC (see `LICENSE`). DokuWiki itself is GPL-2.0: the plugin downloads DokuWiki's own release and carries none of it.
