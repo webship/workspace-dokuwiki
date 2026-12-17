@@ -1,5 +1,9 @@
 # @webship.co/workspace-dokuwiki
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-dokuwiki) · [GitHub](https://github.com/webship/workspace-dokuwiki) · [Issues](https://github.com/webship/workspace-dokuwiki/issues) · [Changelog](https://github.com/webship/workspace-dokuwiki/blob/1.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/dokuwiki) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 DokuWiki, the open-source wiki that keeps its pages in files, for the
 [Webship Workspace](https://github.com/webship/workspace), container-based (DDEV by default). The plugin brings:
 
@@ -22,6 +26,8 @@ bash core/scripts/plugins.sh --require @webship.co/workspace-dokuwiki
 bash core/scripts/plugins.sh --activate dokuwiki --with-needs
 bash core/scripts/plugins.sh --install dokuwiki --with-needs
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require dokuwiki --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The plugin has nothing to configure.
 
@@ -125,6 +131,18 @@ administration's own security check to ignore, and `tests/features/site.feature`
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of DokuWiki (the build makes them with its own tools).
+
+| User | Role in DokuWiki | What they can do |
+| --- | --- | --- |
+| `administrator` | groups admin,user | Superuser: admin, ACL, plugins |
+| `editor` | group user | Edits and uploads |
+| `reader` | group readers (custom, ACL read) | Reads public pages only |
+
+Roles as DokuWiki documents them: https://www.dokuwiki.org/acl
 
 ## License
 
